@@ -105,12 +105,16 @@ probarlos, dile al jurado cuáles vas a comprobar.** Si quiere otros, muéstrale
 5. Termina con un resumen para el jurado con **esta tabla**, que incluye los ocho ejes (el que no aplica al nivel se
    marca «No aplica»):
 
-   | Eje | Peso | Nota | Puntos | Motivo |
+   | Eje | Peso | Nota | Aporte | Motivo |
    |---|---|---|---|---|
-   | El flujo funciona | 25 % | 3,0 | 75,0 | Qué funcionó en vivo y qué no, en una frase |
+   | El flujo funciona | 25 % | 3,0 | 0,750 | Qué funcionó en vivo y qué no, en una frase |
    | … | | | | |
    | Arquitectura sencilla | — | No aplica | — | Solo se califica en nivel intermedio |
-   | **Total** | **100 %** | | **suma** | **Nota final: suma ÷ 100** |
+   | **Total** | **100 %** | | **3,375 → 3,38** | |
+
+   «Aporte» = nota × peso ÷ 100: lo que el eje suma a la nota final, en la misma escala de 5. La suma de la columna es
+   la nota final. No uses «puntos» (nota × peso) porque suman sobre 500 y confunden. Si el jurado pide «la tabla»,
+   entrega esta misma; si la pide corta, solo Eje · Peso · Nota y la nota final.
 
    Cada fila lleva un motivo concreto, también las notas altas. Debajo: los dos controles probados, la prueba no
    anunciada, los datos de prueba que quedaron en la app de la mesa y lo que no se pudo verificar y por qué.
@@ -127,7 +131,14 @@ probarlos, dile al jurado cuáles vas a comprobar.** Si quiere otros, muéstrale
   los dos controles de ese nivel.
 - **Imágenes que parecen generadas por IA** sin origen declarado: no se penalizan sin certeza; se pide declarar el origen
   en «Para mejorar» y se le avisa al jurado.
-- **Seguimiento por correo**: crea una solicitud con seguimiento autorizado y el correo que te dé el jurado; anota la hora
-  y espera el plazo que documente la mesa más un margen (unos 5 a 10 minutos) antes de darlo por no recibido. Revisa
-  también spam.
+- **Seguimiento por correo**: crea una solicitud **en la app publicada** (no en una copia local, que no tiene claves de
+  correo ni de Make) con seguimiento autorizado y el correo que te dé el jurado; anota la hora y espera el plazo que
+  documente la mesa más un margen (unos 5 a 10 minutos). Busca en el buzón del jurado por el código de la cotización
+  (el recordatorio puede tener solo el código como asunto), incluidos spam y papelera, y lee el mensaje.
+- **Si el recordatorio no llega, repite la prueba una vez antes de darlo por fallido.** En planes gratuitos (Render,
+  Railway…) el servicio se suspende o reinicia y, con disco efímero, la base se recrea y los recordatorios programados se
+  pierden. Señales: la primera respuesta tarda 30 s o más, o la numeración de cotizaciones vuelve a empezar. En la
+  repetición, mantén la app despierta consultando un endpoint de salud cada 30 s mientras esperas. Si llega en el segundo
+  intento, la etapa cuenta como funcionando y en «Para mejorar» se advierte la pérdida en reinicios; si tampoco llega,
+  no funciona.
 - **La carpeta de la mesa no permite subir archivos** con la cuenta del jurado: entrégale el PDF para que lo suba él.

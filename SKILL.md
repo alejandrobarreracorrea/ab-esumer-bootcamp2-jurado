@@ -34,5 +34,5 @@ Usa las que tengas; si te falta una, pídele al jurado lo que no puedes hacer y 
 2. `python tools/retro.py mesa.json --out ~/Bootcamp2-notas --pdf` (una mesa a la vez) → PDF «Retroalimentación Bootcamp 2 — <mesa> — <jurado>.pdf»
    con la nota y los comentarios, y `notas.csv` con las notas por criterio.
 3. Con confirmación del jurado, el PDF se sube a la carpeta de la mesa en el Drive.
-4. Resumen para el jurado con la tabla Eje · Peso · Nota · Puntos · Motivo de los ocho ejes (ver paso 8 de
+4. Resumen para el jurado con la tabla Eje · Peso · Nota · Aporte · Motivo de los ocho ejes (ver paso 8 de
    `procedimiento.md`), los dos controles probados, la prueba no anunciada (alto) y lo que no se pudo verificar.

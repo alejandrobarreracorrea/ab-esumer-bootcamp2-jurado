@@ -51,7 +51,7 @@ Necesitas:
 | 7. Calificación | Califica cada criterio de 3 a 5 con evidencia y escribe la retroalimentación | Revisar las notas y pedir ajustes si no estás de acuerdo |
 | 8. Salida | Genera el PDF y la hoja de notas | Confirmar antes de que suba el PDF a la carpeta de la mesa |
 
-Al final de cada mesa recibes un resumen: una tabla con los ocho ejes (peso, nota, puntos y el motivo de cada nota; el
+Al final de cada mesa recibes un resumen: una tabla con los ocho ejes (peso, nota, aporte a la nota final y el motivo de cada nota; el
 eje que no aplica a tu nivel dice «No aplica») y la nota final, más los dos controles probados, la prueba no anunciada y
 lo que no se pudo verificar.
 
