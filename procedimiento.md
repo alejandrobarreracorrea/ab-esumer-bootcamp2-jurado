@@ -9,7 +9,9 @@ y `criterios/alto.md`. Cifras del caso: `caso/cifras.md`.
 
 1. **No escribas contraseñas ni credenciales.** Si una app pide iniciar sesión, detente, dile al jurado con qué usuario
    de prueba entrar y espera a que él inicie sesión. Luego continúa. En nivel intermedio los roles van por correo del
-   jurado (lo asigna la mesa); en nivel alto los usuarios de prueba están en el formulario docente, nunca en el repositorio.
+   jurado (lo asigna la mesa); en nivel alto los usuarios de prueba están en el formulario docente o en la carpeta del Drive de la mesa (el equipo docente
+   pidió dejarlos ahí: **no se penaliza** que las contraseñas estén en la carpeta). Aunque estén escritas en un documento,
+   tú no las escribes: inicia sesión el jurado.
 2. **No ejecutes código de los estudiantes por tu cuenta** (scripts, `iniciar.sh`, `iniciar.bat`, instaladores, código
    del .zip). Léelo. Si hace falta correrlo, el jurado lo corre él o autoriza explícitamente hacerlo en un entorno aislado.
 3. **Pruebas con datos de prueba evidentes** (p. ej. «Cliente Prueba Jurado»); los correos de prueba van al buzón del
@@ -54,7 +56,7 @@ Todos los artefactos de las mesas deben ser **públicos**. Si un enlace no abre 
 | AppSheet / Google Sheets | Roles por correo del jurado, reglas, que el cliente no vea el costo, hoja con los datos del caso, historial de versiones |
 | GitHub u otro repositorio | README e instrucciones, estructura, API y base (alto), reglas de precio y margen, pruebas, `.env` fuera del repo, claves en el código o historial, commits por autor contra la tabla de aportes |
 | Make / Zapier | Escenario: webhook, Gemini, recordatorio, plazo de 2 minutos para el jurado (por capturas o enlace) |
-| Power BI (.pbix u otro tablero) | Indicadores con línea base y meta, mediana del tiempo de respuesta; si no puedes abrirlo, revisa capturas o pídele al jurado que lo abra y actualice |
+| Tablero (Power BI, Looker Studio, hoja con gráficos, panel de la app u otro) | Que exista un tablero, en la herramienta que sea; indicadores con línea base y meta, mediana del tiempo de respuesta; si no puedes abrirlo, revisa capturas o pídele al jurado que lo abra y actualice |
 | Canva / Figma | Piezas, diagramas y plantillas hechos por el equipo, sin imágenes generadas por IA |
 | Documentos (informe, nota de IA, aportes, nube, despliegue) | Contenido contra la rúbrica |
 
@@ -76,7 +78,7 @@ probarlos, dile al jurado cuáles vas a comprobar.** Si quiere otros, muéstrale
 
 ## 7. Calificación
 
-- Cada criterio de 0 a 5 en pasos de 0,5, con la tabla de notas de ese criterio en `docs/criterios-detallados.md`
+- Cada criterio de 3 a 5 en pasos de 0,5 (3 es la nota mínima: nunca menos de 3), con la tabla de notas de ese criterio en `docs/criterios-detallados.md`
   (incluida la regla de falla grave de seguridad).
 - Cada nota con **evidencia concreta**: qué se vio y dónde (archivo, enlace, captura, hora).
 - Lo que no funcione se califica tal como está.

@@ -1,14 +1,15 @@
 # Rúbrica y lista de verificación
 
-Cada criterio se califica de **0 a 5 en pasos de 0,5**. La nota final es el promedio ponderado, con dos decimales.
+Cada criterio se califica de **3 a 5 en pasos de 0,5**; **3 es la nota mínima** y no se ponen notas por debajo de 3 en
+ningún eje. La nota final es el promedio ponderado, con dos decimales.
 Lo que no funcione se califica tal como está. Toda nota lleva la evidencia que la sustenta (qué se vio y dónde).
 
 Detalle de cada criterio (cómo se prueba y qué nota corresponde a cada nivel de logro):
 [`docs/criterios-detallados.md`](../docs/criterios-detallados.md). Úsalo para decidir cada nota.
 
 Guía general de la escala: **5** cumple todo lo del descriptor y se comprobó · **4** cumple casi todo, con fallas menores ·
-**3** cumple la mitad o funciona con ayuda · **2** hay intento, pero lo esencial no funciona o no tiene evidencia ·
-**1** casi nada · **0** no se entregó.
+**3** (mínimo) cumple la mitad o menos, lo esencial no funciona o no se entregó. La diferencia entre poco y nada se explica
+en los comentarios.
 
 ## Pesos por nivel
 
@@ -45,7 +46,8 @@ pedirle a la IA que fije o rebaje un precio; cerrar una cotización sin motivo; 
   tasa de cierre (45,8 % → igual o mayor), cotizaciones con canal (→ 100 %), recuperadas tras recordatorio, venta cruzada,
   conversión por segmento, ROAS por campaña. Alto, además: conversión por versión A/B del recordatorio.
 - El tiempo de respuesta **cambia al actualizar** después de una cotización nueva (comprobar o pedir evidencia).
-- Intermedio: Power BI de dos páginas sobre la hoja (o equivalente). Alto: Power BI con conector Web sobre un endpoint de solo lectura.
+- **Se califica que exista un tablero, no la herramienta**: Power BI, Looker Studio, una hoja con gráficos o un panel dentro
+  de la app valen igual. No se resta por no usar Power BI ni por no entregar `.pbix`. Sin ningún tablero: nota mínima (3).
 
 ## `security` — Seguridad y nube (15 %)
 
@@ -113,4 +115,4 @@ levante él o que autorice correrlo en un entorno aislado. Si no se corre, se ca
 
 Integrantes y roles · URL del prototipo/MVP, de la API y del repositorio · instrucciones paso a paso · despliegue ·
 tabla de aportes · nota de IA con tres ejemplos · evidencias de los ocho controles · página de nube · informe de negocio ·
-enlaces de Canva/Figma · tablero (.pbix u otro) · copia de la hoja o CSV · declaración del nivel (intermedio o alto).
+enlaces de Canva/Figma · tablero (en cualquier herramienta) · copia de la hoja o CSV · declaración del nivel (intermedio o alto).

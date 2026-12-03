@@ -48,19 +48,21 @@ def load(path) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-_SCORE = re.compile(r"-?[0-9](\.[05]0*)?")
+_SCORE = re.compile(r"[0-9](\.[05]0*)?")
+NOTA_MINIMA, NOTA_MAXIMA = 3.0, 5.0
 
 
 def _to_score(value, key: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float, str)):
         raise ValueError(f"La nota de «{key}» no es un número: {value!r}")
     text = str(value).replace(",", ".").strip()
+    msg = f"La nota de «{key}» debe ir de 3 a 5 en pasos de 0,5 (llegó {value!r})"
     if not _SCORE.fullmatch(text):
-        raise ValueError(f"La nota de «{key}» debe ir de 0 a 5 en pasos de 0,5 (llegó {value!r})")
-    n = abs(float(text))
-    if n > 5 or (float(text) < 0 and n != 0):
-        raise ValueError(f"La nota de «{key}» debe ir de 0 a 5 en pasos de 0,5 (llegó {value!r})")
-    return n + 0.0
+        raise ValueError(msg)
+    n = float(text)
+    if not NOTA_MINIMA <= n <= NOTA_MAXIMA:
+        raise ValueError(msg)
+    return n
 
 
 def validate(data: dict) -> None:

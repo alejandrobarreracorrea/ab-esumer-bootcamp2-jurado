@@ -37,7 +37,7 @@ los criterios del Bootcamp 2 y produce un PDF con la nota y la retroalimentació
 | Uso responsable de la IA | 10 % | 10 % |
 | Arquitectura sencilla / Ejecución reproducible | 5 % | 5 % |
 
-Cada criterio va de 0 a 5 en pasos de 0,5. El nivel lo declara la mesa en su carpeta; si no está, el asistente te
+Cada criterio va de 3 a 5 en pasos de 0,5; 3 es la nota mínima en todos los ejes. El nivel lo declara la mesa en su carpeta; si no está, el asistente te
 pregunta. En cada mesa el asistente te propone dos de los ocho controles de seguridad para comprobar en vivo (puedes
 cambiarlos) y, en nivel alto, una prueba no anunciada.
 

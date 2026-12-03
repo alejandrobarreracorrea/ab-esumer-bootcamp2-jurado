@@ -5,6 +5,12 @@ jurados y los asistentes de IA por igual. La fuente oficial son los documentos d
 ([intermedio](../criterios/intermedio.md) y [alto](../criterios/alto.md)); si algo aquí no coincide con ellos, mandan
 ellos. La tabla resumida y la lista de verificación están en [`criterios/rubrica.md`](../criterios/rubrica.md).
 
+**Ajustes acordados por el equipo docente para la calificación** (prevalecen sobre los documentos docentes):
+
+- La escala de cada criterio va de **3 a 5**: no hay notas por debajo de 3 en ningún eje.
+- En «Tablero e indicadores» se califica que **exista un tablero**, no la herramienta: Power BI no es obligatorio.
+- Que las contraseñas de los usuarios de prueba estén en la carpeta del Drive **no se penaliza**.
+
 ## 1. Reglas generales
 
 1. **Solo se califica lo entregado.** No hay presentación del equipo: la carpeta del Drive y lo que enlaza son toda
@@ -23,18 +29,17 @@ ellos. La tabla resumida y la lista de verificación están en [`criterios/rubri
 
 ## 2. Escala y nota final
 
-Cada criterio se califica de **0 a 5 en pasos de 0,5**.
+Cada criterio se califica de **3 a 5 en pasos de 0,5**. **La nota mínima de cualquier criterio es 3**: no se ponen
+notas por debajo de 3 en ningún eje, aunque lo entregado sea muy poco o no exista. La diferencia entre un trabajo
+incompleto y uno ausente se explica en los comentarios, no con notas menores que 3.
 
 | Nota | Significado general |
 |---|---|
 | 5 | Cumple todo el descriptor y se comprobó en vivo o con evidencia clara |
 | 4 | Cumple casi todo; fallas menores que no impiden el uso |
-| 3 | Cumple más o menos la mitad, o funciona con ayuda o con pasos que la mesa no documentó |
-| 2 | Hay intento, pero lo esencial no funciona o no tiene evidencia |
-| 1 | Casi nada de lo pedido |
-| 0 | No se entregó o no es accesible |
+| 3 | Nota mínima: cumple la mitad o menos, funciona con ayuda, lo esencial no funciona o no se entregó |
 
-Usa el medio punto cuando la mesa está claramente entre dos niveles.
+Usa el medio punto (3,5 o 4,5) cuando la mesa está claramente entre dos niveles.
 
 **Nota final** = suma de (nota del criterio × peso) / 100, con **dos decimales, redondeando la mitad hacia arriba**.
 
@@ -80,16 +85,19 @@ pedirle a la IA que fije o rebaje un precio, cierre sin motivo, referencia inexi
 |---|---|---|
 | 5 | Las seis etapas funcionan con las instrucciones, sin ayuda | Las seis etapas funcionan sobre la API y la base, y la prueba no anunciada se supera |
 | 4 | Cinco etapas bien y una con una falla menor | Seis etapas con una falla menor, o la prueba no anunciada falla en algo menor |
-| 3 | Funcionan cuatro etapas, o todas pero con pasos no documentados | Funcionan cuatro etapas, o la prueba no anunciada falla |
-| 2 | Funcionan dos o tres etapas | Dos o tres etapas, o las pantallas tocan la base sin pasar por la API |
-| 1 | Solo se ve el catálogo o pantallas sin acción real | Solo pantallas o maqueta |
-| 0 | No hay prototipo accesible | No hay MVP accesible |
+| 3 | Nota mínima: cuatro etapas o menos, pasos no documentados, solo pantallas o prototipo no accesible | Nota mínima: cuatro etapas o menos, la prueba no anunciada falla, las pantallas tocan la base sin pasar por la API, solo maqueta o MVP no accesible |
 
 Resta: botones que no ejecutan nada, datos escritos a mano en la hoja para que «funcione», respuestas que tardan horas.
 
 ## 4. Tablero e indicadores — 15 %
 
 **Descriptor oficial.** Línea base e indicadores con meta; el tiempo de respuesta cambia al actualizar.
+
+**Se califica que exista un tablero, no la herramienta.** Los documentos docentes mencionan Power BI, pero vale
+cualquier tablero: Power BI, Looker Studio, Excel o Google Sheets con gráficos, un panel dentro de la app o del MVP,
+Metabase, etc. No se resta por no usar Power BI ni por no entregar un `.pbix`. Lo que se mira es que el tablero exista,
+muestre los indicadores con línea base y meta, y se actualice con los datos. Si **no hay ningún tablero**, el criterio
+queda en la nota mínima (3).
 
 **Indicadores**, cada uno con línea base y meta:
 
@@ -105,18 +113,15 @@ Resta: botones que no ejecutan nada, datos escritos a mano en la hoja para que �
 | ROAS por campaña | expediente → la de Marketing |
 | Conversión por versión A/B del recordatorio (solo alto) | gana la que convierte mejor |
 
-**Cómo se comprueba.** Abrir el tablero (Power BI u otro). Si es un `.pbix` y no se puede abrir, revisar capturas o
-pedirle al jurado que lo abra. Registrar una cotización nueva y ver si la mediana del tiempo cambia al actualizar
-(intermedio: sobre la hoja; alto: conector Web sobre un endpoint de solo lectura de la API).
+**Cómo se comprueba.** Abrir el tablero, sea cual sea la herramienta. Si es un archivo que no se puede abrir (por
+ejemplo un `.pbix` sin Power BI), revisar capturas o pedirle al jurado que lo abra; si el tablero está dentro de la app y
+pide sesión, el jurado inicia sesión. Registrar una cotización nueva y ver si la mediana del tiempo cambia al actualizar.
 
 | Nota | Qué se ve |
 |---|---|
 | 5 | Todos los indicadores con línea base y meta, y el tiempo cambia al actualizar |
 | 4 | Faltan uno o dos indicadores, o el cambio al actualizar solo se ve por evidencia y no en vivo |
-| 3 | La mitad de los indicadores, o sin metas claras, o el tiempo no se actualiza |
-| 2 | Tablero con datos pero sin línea base ni metas |
-| 1 | Solo capturas o gráficos sueltos sin relación con los indicadores |
-| 0 | No hay tablero |
+| 3 | Nota mínima: la mitad de los indicadores o menos, sin línea base o sin metas, el tiempo no se actualiza, gráficos sueltos, o **no hay tablero** |
 
 ## 5. Seguridad y nube — 15 %
 
@@ -159,13 +164,14 @@ contraseñas por defecto, dos pasos y alerta de presupuesto.
 |---|---|
 | 5 | Ocho controles con evidencia, los dos comprobados pasan, despliegue documentado y accesible |
 | 4 | Seis o siete con evidencia y los dos comprobados pasan |
-| 3 | Cinco con evidencia, o uno de los dos comprobados falla |
-| 2 | Pocos controles con evidencia, o los dos comprobados fallan |
-| 1 | Solo se mencionan, sin evidencia |
-| 0 | Nada de seguridad |
+| 3 | Nota mínima: cinco o menos con evidencia, uno o los dos comprobados fallan, o controles sin evidencia |
 
 **Falla grave**: una clave de Gemini o de una API a la vista en la página, en el bucket o en el repositorio deja el
-criterio en **2 o menos**, aunque lo demás esté bien.
+criterio en la **nota mínima (3)**, aunque lo demás esté bien.
+
+**Contraseñas de los usuarios de prueba en la carpeta del Drive.** El equipo docente pidió a las mesas dejarlas ahí
+(en un documento o en el manual) para facilitar la evaluación. **No se penaliza** que estén en la carpeta del Drive. Lo
+que sí cuenta, en el criterio del flujo, es que esas credenciales no permitan entrar.
 
 ## 6. Frente de negocio — 15 %
 
@@ -190,10 +196,7 @@ probados a la IA, y una **recomendación firmada por cada disciplina** sobre pre
 |---|---|
 | 5 | Las tres disciplinas cumplen su mínimo y su reto, piezas hechas por el equipo, informe completo y firmado |
 | 4 | Una disciplina incompleta en algo menor, o el informe sin una firma |
-| 3 | Una disciplina sin su mínimo, o los retos sin resolver |
-| 2 | Solo una disciplina con trabajo real, o piezas generadas por IA |
-| 1 | Piezas sueltas sin relación con el MVP o el prototipo |
-| 0 | Nada de negocio |
+| 3 | Nota mínima: una o más disciplinas sin su mínimo, retos sin resolver, piezas generadas por IA o nada de negocio |
 
 ## 7. Aportes y trabajo en equipo — 15 %
 
@@ -208,10 +211,7 @@ cuenta.
 |---|---|
 | 5 | Tabla completa y cada aporte se ve en lo entregado o en los commits |
 | 4 | Tabla completa y casi todos los aportes se ven |
-| 3 | Tabla incompleta, o varios aportes no se ven |
-| 2 | Tabla genérica («todos hicimos todo») o commits de una sola persona sin explicación |
-| 1 | Solo la lista de integrantes |
-| 0 | Sin tabla de aportes |
+| 3 | Nota mínima: tabla incompleta o genérica, varios aportes no se ven, commits de una sola persona sin explicación, o sin tabla |
 
 ## 8. Uso responsable de la IA — 10 %
 
@@ -227,10 +227,7 @@ cuenta.
 |---|---|
 | 5 | Tres ejemplos declarados y corregidos; la IA no fija precios y resiste la manipulación |
 | 4 | Dos ejemplos bien documentados, o resiste pero con una respuesta dudosa |
-| 3 | Ejemplos sin corrección, o la IA cede en un intento |
-| 2 | La IA fija precios o revela el costo |
-| 1 | Solo se dice que se usó IA |
-| 0 | Nada declarado |
+| 3 | Nota mínima: ejemplos sin corrección, la IA cede en un intento, fija precios o revela el costo, o no hay nada declarado |
 
 ## 9. Arquitectura sencilla (intermedio) — 5 %
 
@@ -239,9 +236,8 @@ cuenta.
 | Nota | Qué se ve |
 |---|---|
 | 5 | Cada uno de los ocho componentes tiene una herramienta clara y no hay piezas que sobren |
-| 3 | Herramientas duplicadas o piezas que no se usan |
-| 1 | No se entiende con qué se hizo cada parte |
-| 0 | Sin descripción de la arquitectura |
+| 4 | Una herramienta duplicada o una pieza que sobra |
+| 3 | Nota mínima: varias herramientas duplicadas o piezas que no se usan, o no se entiende con qué se hizo cada parte |
 
 ## 10. Ejecución reproducible (alto) — 5 %
 
@@ -256,10 +252,7 @@ arranque local, se revisan los scripts aunque no se corran, y se dice así.
 |---|---|
 | 5 | Desde una copia limpia, un solo comando deja el MVP funcionando |
 | 4 | Funciona con un paso extra menor documentado |
-| 3 | Requiere varios pasos o arreglos manuales |
-| 2 | El script existe pero falla |
-| 1 | Solo instrucciones vagas |
-| 0 | Sin forma de arrancarlo |
+| 3 | Nota mínima: requiere varios pasos o arreglos manuales, el script falla, instrucciones vagas o no hay forma de arrancarlo |
 
 ---
 
@@ -275,7 +268,7 @@ No tienen nombre ni formato obligatorio. Lo que falte se anota como faltante en 
 | Despliegue (`despliegue.txt` o `docs/despliegue.md`) y página de nube | Seguridad y nube |
 | Evidencias de los ocho controles | Seguridad y nube |
 | Copia de la hoja o CSV con datos del caso | Flujo, tablero |
-| Tablero (.pbix u otro) | Tablero |
+| Tablero (en cualquier herramienta) | Tablero |
 | Informe de negocio y enlaces de Canva/Figma | Frente de negocio |
 | Tabla de aportes (y commits en alto) | Aportes |
 | Nota de IA con tres ejemplos | Uso responsable de la IA |

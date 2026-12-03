@@ -10,7 +10,8 @@ Necesitas:
 - El enlace a la carpeta **BOOTCAMP2** del Drive (o a la carpeta del día, del grupo o de la mesa).
 - La lista de mesas que vas a calificar. Puedes calificar un grupo de mesas o todas.
 - Tu sesión de Google abierta en el navegador (para AppSheet y las hojas donde las mesas asignan roles a tu correo).
-- En nivel alto, los usuarios de prueba de cada mesa, que están en el formulario docente.
+- En nivel alto, los usuarios de prueba de cada mesa, que están en el formulario docente o en la carpeta del Drive de la
+  mesa. Que estén en la carpeta no se penaliza; el asistente no las escribe, inicias sesión tú.
 - Para generar el PDF automáticamente: Python 3.9 o superior y Chrome o Edge. Si no los tienes, el asistente te da el
   texto para pegar en un documento.
 
@@ -47,7 +48,7 @@ Necesitas:
 | 4. Plataformas | Abre cada enlace (app, repositorio, AppSheet, Make, Power BI, Canva) y recorre las seis etapas del flujo | Iniciar sesión cuando lo pida; en un chat, hacer las pruebas y enviar capturas |
 | 5. Controles | Te dice los dos controles de seguridad que propone comprobar | Aceptarlos o pedir otros (te muestra los ocho) |
 | 6. Pruebas | Nivel alto: propone y hace la prueba no anunciada. Los dos niveles: intenta manipular la IA | En nivel alto, levantar el MVP local si hace falta (el asistente no ejecuta el código de los estudiantes) |
-| 7. Calificación | Califica cada criterio de 0 a 5 con evidencia y escribe la retroalimentación | Revisar las notas y pedir ajustes si no estás de acuerdo |
+| 7. Calificación | Califica cada criterio de 3 a 5 con evidencia y escribe la retroalimentación | Revisar las notas y pedir ajustes si no estás de acuerdo |
 | 8. Salida | Genera el PDF y la hoja de notas | Confirmar antes de que suba el PDF a la carpeta de la mesa |
 
 Al final de cada mesa recibes un resumen: nota por criterio, los dos controles probados, la prueba no anunciada y lo
@@ -70,7 +71,7 @@ Para generar el PDF a mano a partir del JSON:
 python tools/retro.py mesa-A-03.json --out ~/Bootcamp2-notas --pdf    # Windows: py · macOS: python3
 ```
 
-El script valida que estén todos los criterios del nivel y que las notas vayan de 0 a 5 en pasos de 0,5, calcula la
+El script valida que estén todos los criterios del nivel y que las notas vayan de 3 a 5 en pasos de 0,5, calcula la
 nota final y actualiza `notas.csv`. Corre una mesa a la vez.
 
 ## 5. Reglas que el asistente respeta
@@ -98,9 +99,12 @@ comentario, y vuelve a generar el PDF. La decisión final es tuya.
 
 **¿Puedo cambiar los dos controles de seguridad?** Sí. Pide los otros; el asistente te muestra los ocho del nivel.
 
-**¿Qué hago con el `.pbix` si no tengo Power BI?** El asistente revisa las capturas y lo que pueda leer. Si hace falta
-ver el tablero actualizado, pídeselo a otro jurado con Windows o califica con la evidencia disponible y dilo en el
-comentario interno.
+**¿Tiene que ser Power BI?** No. Se califica que exista un tablero con los indicadores, en la herramienta que sea
+(Power BI, Looker Studio, una hoja con gráficos o un panel dentro de la app). Si es un `.pbix` y no tienes Power BI, el
+asistente revisa las capturas y lo que pueda leer. Si no hay ningún tablero, el criterio queda en 3, la nota mínima.
+
+**¿Puede haber notas menores que 3?** No. La escala va de 3 a 5 en todos los ejes; lo que falte se explica en los
+comentarios.
 
 **¿Y si el asistente se equivoca de nivel?** Nunca debería deducirlo. Si lo hace, corrígelo y pídele recalificar con la
 rúbrica correcta.

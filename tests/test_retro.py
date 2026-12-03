@@ -28,11 +28,11 @@ def test_final_score_intermedio():
 
 
 def test_final_score_alto():
-    d = mesa("alto", flow=5, reproducible=0)
-    assert retro.final_score(d) == round(0.25 * 5 + 0.70 * 4 + 0.05 * 0, 2)
+    d = mesa("alto", flow=5, reproducible=3)
+    assert retro.final_score(d) == round(0.25 * 5 + 0.70 * 4 + 0.05 * 3, 2)
 
 
-@pytest.mark.parametrize("bad", [4.3, 6, -1, "cuatro"])
+@pytest.mark.parametrize("bad", [4.3, 6, -1, "cuatro", 2.5, 2, 0, "-0"])
 def test_rejects_off_scale(bad):
     d = mesa(flow=bad)
     with pytest.raises(ValueError, match="flow"):
@@ -40,7 +40,7 @@ def test_rejects_off_scale(bad):
 
 
 def test_accepts_half_steps_and_strings_with_comma():
-    d = mesa(flow="4,5", dashboard=0)
+    d = mesa(flow="4,5", dashboard=3)
     retro.validate(d)
     assert d["criterios"]["flow"]["nota"] == 4.5
 
@@ -165,11 +165,11 @@ def test_rejects_odd_number_forms(bad):
         retro.validate(mesa(flow=bad))
 
 
-def test_negative_zero_and_names_are_normalized():
-    d = mesa(flow="-0")
+def test_minimum_score_and_names_are_normalized():
+    d = mesa(flow="3")
     d["mesa"], d["jurado"] = " Mesa 3 ", "Ana  Pérez "
     retro.validate(d)
-    assert d["criterios"]["flow"]["nota"] == 0.0 and str(d["criterios"]["flow"]["nota"]) == "0.0"
+    assert d["criterios"]["flow"]["nota"] == 3.0
     assert (d["mesa"], d["jurado"]) == ("Mesa 3", "Ana Pérez")
 
 
@@ -191,3 +191,8 @@ def test_accepts_trailing_zero():
     d = mesa(flow="4.50", dashboard=4.0)
     retro.validate(d)
     assert d["criterios"]["flow"]["nota"] == 4.5
+
+
+def test_error_message_states_new_scale():
+    with pytest.raises(ValueError, match="de 3 a 5"):
+        retro.validate(mesa(flow=2.5))

@@ -30,7 +30,7 @@ Como en este chat no puedes recorrer el Drive ni probar apps por tu cuenta:
    (las seis etapas del flujo, los dos controles de seguridad, la prueba de manipulación de la IA y, en nivel alto,
    la prueba no anunciada y la ejecución con un solo comando, que yo levanto y te reporto). Antes de que pruebe los controles, dime cuáles dos propones; si quiero otros, muéstrame
    los ocho y uso los que yo elija.
-3. Califica cada criterio de 0 a 5 en pasos de 0,5, con evidencia concreta. Lo que no funcione se califica tal como
+3. Califica cada criterio de 3 a 5 en pasos de 0,5 (3 es la nota mínima, nunca menos), con evidencia concreta. Lo que no funcione se califica tal como
    está. Di claramente lo que no pudiste verificar.
 4. Entrégame:
    a) El JSON de la mesa con el formato exacto de plantillas/mesa-ejemplo.json (evidencias en "evidencia").
