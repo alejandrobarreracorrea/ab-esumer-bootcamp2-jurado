@@ -125,3 +125,69 @@ def test_cli_reports_validation_error(tmp_path, capsys):
 def test_example_template_is_valid():
     ejemplo = Path(__file__).resolve().parents[1] / "plantillas" / "mesa-ejemplo.json"
     retro.validate(retro.load(ejemplo))
+
+
+def test_csv_survives_excel_resave(tmp_path):
+    csv_path = tmp_path / "notas.csv"
+    csv_path.write_bytes("mesa;jurado;nivel\nA-03;Jos\xe9;intermedio\n".encode("cp1252"))
+    retro.upsert_notas(csv_path, mesa())
+    assert (tmp_path / "notas.csv.bak").exists()
+    rows = list(csv.reader(csv_path.open(encoding="utf-8-sig")))
+    assert rows[0] == retro.CSV_HEADER and len(rows) == 2
+    assert csv_path.read_bytes().startswith(b"\xef\xbb\xbf")
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_stale_pdf_is_not_reported(tmp_path, monkeypatch):
+    html_path = tmp_path / "x.html"
+    html_path.write_text("<p>x</p>", encoding="utf-8")
+    (tmp_path / "x.pdf").write_text("viejo")
+    monkeypatch.setattr(retro, "_browser", lambda: "true")
+    monkeypatch.setattr(retro.subprocess, "run", lambda *a, **k: None)
+    assert retro.to_pdf(html_path) is None
+    assert not (tmp_path / "x.pdf").exists()
+
+
+def test_pdf_timeout_is_handled(tmp_path, monkeypatch):
+    html_path = tmp_path / "x.html"
+    html_path.write_text("<p>x</p>", encoding="utf-8")
+    monkeypatch.setattr(retro, "_browser", lambda: "true")
+
+    def boom(*a, **k):
+        raise retro.subprocess.TimeoutExpired("chrome", 1)
+    monkeypatch.setattr(retro.subprocess, "run", boom)
+    assert retro.to_pdf(html_path) is None
+
+
+@pytest.mark.parametrize("bad", ["0_5", "١", "5.5", True, None, float("nan")])
+def test_rejects_odd_number_forms(bad):
+    with pytest.raises(ValueError, match="flow"):
+        retro.validate(mesa(flow=bad))
+
+
+def test_negative_zero_and_names_are_normalized():
+    d = mesa(flow="-0")
+    d["mesa"], d["jurado"] = " Mesa 3 ", "Ana  Pérez "
+    retro.validate(d)
+    assert d["criterios"]["flow"]["nota"] == 0.0 and str(d["criterios"]["flow"]["nota"]) == "0.0"
+    assert (d["mesa"], d["jurado"]) == ("Mesa 3", "Ana Pérez")
+
+
+def test_rejects_non_object_json():
+    with pytest.raises(ValueError):
+        retro.validate([1, 2])
+    d = mesa()
+    d["criterios"] = ["flow"]
+    with pytest.raises(ValueError):
+        retro.validate(d)
+
+
+def test_safe_filename_strips_control_chars_and_long_names():
+    name = retro.safe_filename("A\x00-03", "J" * 300)
+    assert "\x00" not in name and len(name.encode("utf-8")) <= 200
+
+
+def test_accepts_trailing_zero():
+    d = mesa(flow="4.50", dashboard=4.0)
+    retro.validate(d)
+    assert d["criterios"]["flow"]["nota"] == 4.5

@@ -46,7 +46,7 @@ Descarga el repositorio (botón **Code → Download ZIP**, o `git clone`).
 Para el PDF hace falta Python 3.9 o superior y Chrome o Edge:
 
 ```bash
-python tools/retro.py mi-mesa.json --out salida --pdf
+python tools/retro.py mi-mesa.json --out ~/Bootcamp2-notas --pdf    # Windows: py · macOS: python3
 ```
 
 Sin Python, el asistente te entrega el texto listo para pegar en un documento y descargarlo como PDF.
@@ -63,6 +63,6 @@ Sin Python, el asistente te entrega el texto listo para pegar en un documento y 
 ## Desarrollo
 
 ```bash
-python -m venv .venv && .venv/bin/python -m pip install pytest
+python -m venv .venv && .venv/bin/python -m pip install pytest    # Windows: .venv\Scripts\python
 .venv/bin/python -m pytest -q
 ```

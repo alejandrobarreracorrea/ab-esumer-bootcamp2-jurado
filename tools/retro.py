@@ -16,10 +16,12 @@ import argparse
 import csv
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 WEIGHTS: dict[str, dict[str, int]] = {
@@ -46,26 +48,38 @@ def load(path) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+_SCORE = re.compile(r"-?[0-9](\.[05]0*)?")
+
+
 def _to_score(value, key: str) -> float:
-    try:
-        n = float(str(value).replace(",", ".").strip())
-    except ValueError:
-        raise ValueError(f"La nota de «{key}» no es un número: {value!r}") from None
-    if not 0 <= n <= 5 or (n * 2) != int(n * 2):
+    if isinstance(value, bool) or not isinstance(value, (int, float, str)):
+        raise ValueError(f"La nota de «{key}» no es un número: {value!r}")
+    text = str(value).replace(",", ".").strip()
+    if not _SCORE.fullmatch(text):
         raise ValueError(f"La nota de «{key}» debe ir de 0 a 5 en pasos de 0,5 (llegó {value!r})")
-    return n
+    n = abs(float(text))
+    if n > 5 or (float(text) < 0 and n != 0):
+        raise ValueError(f"La nota de «{key}» debe ir de 0 a 5 en pasos de 0,5 (llegó {value!r})")
+    return n + 0.0
 
 
 def validate(data: dict) -> None:
     """Valida y normaliza en el sitio (nivel en minúscula, notas como float). Lanza ValueError en español."""
+    if not isinstance(data, dict):
+        raise ValueError("El JSON de la mesa debe ser un objeto (ver plantillas/mesa-ejemplo.json)")
     nivel = str(data.get("nivel") or "").strip().lower()
     if nivel not in WEIGHTS:
         raise ValueError("Falta el nivel de la mesa (intermedio o alto): pregúntale al jurado antes de calificar")
     data["nivel"] = nivel
     for campo in ("mesa", "jurado"):
-        if not str(data.get(campo) or "").strip():
+        valor = data.get(campo)
+        valor = "" if valor is None else re.sub(r"\s+", " ", str(valor)).strip()
+        if not valor:
             raise ValueError(f"Falta «{campo}»")
+        data[campo] = valor
     crit = data.get("criterios") or {}
+    if not isinstance(crit, dict):
+        raise ValueError("«criterios» debe ser un objeto con una entrada por criterio")
     esperados = set(WEIGHTS[nivel])
     faltan = sorted(esperados - set(crit))
     sobran = sorted(set(crit) - esperados)
@@ -92,10 +106,14 @@ def _fmt(n: float) -> str:
 
 
 def safe_filename(mesa: str, jurado: str) -> str:
-    def clean(s: str) -> str:
-        s = re.sub(r'[/\\:*?"<>|]+', "-", str(s)).strip()
-        return re.sub(r"\s+", " ", s)
-    return f"Retroalimentación Bootcamp 2 — {clean(mesa)} — {clean(jurado)}"
+    def clean(s: str, limit: int) -> str:
+        s = re.sub(r"[\x00-\x1f\x7f]+", "", str(s))
+        s = re.sub(r'[/\\:*?"<>|]+', "-", s)
+        s = re.sub(r"\s+", " ", s).strip()
+        while len(s.encode("utf-8")) > limit:
+            s = s[:-1]
+        return s.rstrip(" .")
+    return f"Retroalimentación Bootcamp 2 — {clean(mesa, 60)} — {clean(jurado, 80)}"
 
 
 CSS = """@page{size:Letter;margin:18mm}
@@ -160,13 +178,30 @@ def upsert_notas(csv_path, data: dict) -> None:
     row = notas_row(data)
     rows: list[list[str]] = []
     if csv_path.exists():
-        rows = [r for r in csv.reader(csv_path.open(encoding="utf-8")) if r][1:]
+        try:
+            with csv_path.open(encoding="utf-8-sig", newline="") as f:
+                leidas = [r for r in csv.reader(f) if r]
+            if not leidas or leidas[0] != CSV_HEADER:
+                raise ValueError("encabezado distinto")
+            rows = [r for r in leidas[1:] if len(r) == len(CSV_HEADER)]
+        except (UnicodeDecodeError, ValueError, csv.Error):
+            backup = csv_path.with_name(csv_path.name + ".bak")
+            os.replace(csv_path, backup)
+            print(f"Aviso: {csv_path.name} no se pudo leer (¿se guardó desde Excel?). Lo dejé en {backup.name} "
+                  "y empecé uno nuevo.", file=sys.stderr)
+            rows = []
     rows = [r for r in rows if (r[0], r[1]) != (row[0], row[1])] + [row]
     csv_path.parent.mkdir(parents=True, exist_ok=True)
-    with csv_path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(CSV_HEADER)
-        w.writerows(rows)
+    fd, tmp = tempfile.mkstemp(dir=csv_path.parent, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.writer(f)
+            w.writerow(CSV_HEADER)
+            w.writerows(rows)
+        os.replace(tmp, csv_path)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
 
 
 def _browser() -> str | None:
@@ -174,6 +209,9 @@ def _browser() -> str | None:
                   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
                   "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
                   r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+                  r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+                  os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe"),
+                  r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
                   r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"]
     for c in candidates:
         found = shutil.which(c) or (c if Path(c).exists() else None)
@@ -187,9 +225,16 @@ def to_pdf(html_path: Path) -> Path | None:
     if not exe:
         return None
     pdf = html_path.with_suffix(".pdf")
-    subprocess.run([exe, "--headless", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={pdf}",
-                    html_path.resolve().as_uri()], check=False, capture_output=True, timeout=120)
-    return pdf if pdf.exists() else None
+    if pdf.exists():
+        pdf.unlink()  # nunca reportar un PDF viejo con otra nota
+    with tempfile.TemporaryDirectory() as profile:
+        try:
+            subprocess.run([exe, "--headless", "--disable-gpu", "--no-pdf-header-footer", f"--user-data-dir={profile}",
+                            f"--print-to-pdf={pdf}", html_path.resolve().as_uri()],
+                           check=False, capture_output=True, timeout=120)
+        except (subprocess.TimeoutExpired, OSError):
+            return None
+    return pdf if pdf.exists() and pdf.stat().st_size > 0 else None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -198,6 +243,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default="salida", help="Carpeta de salida (por defecto: salida/)")
     ap.add_argument("--pdf", action="store_true", help="Generar también el PDF con Chrome/Edge headless")
     args = ap.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     try:
         data = load(args.json)
         validate(data)
@@ -205,10 +253,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
     html_path = out / f"{safe_filename(data['mesa'], data['jurado'])}.html"
-    html_path.write_text(render_html(data), encoding="utf-8")
-    upsert_notas(out / "notas.csv", data)
+    try:
+        out.mkdir(parents=True, exist_ok=True)
+        html_path.write_text(render_html(data), encoding="utf-8")
+        upsert_notas(out / "notas.csv", data)
+    except OSError as exc:
+        print(f"Error al escribir en {out}: {exc}", file=sys.stderr)
+        return 1
     print(f"Nota final de {data['mesa']}: {_fmt(final_score(data))}")
     print(f"HTML: {html_path}")
     if args.pdf:
