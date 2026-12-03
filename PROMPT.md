@@ -39,7 +39,9 @@ Como en este chat no puedes recorrer el Drive ni probar apps por tu cuenta:
       "Retroalimentación Bootcamp 2 — <mesa> — <jurado>", la nota final, una tabla criterio/peso/nota y, por criterio,
       "Lo que hicieron bien" y "Para mejorar", más un comentario general. Sin evidencias internas, sin comparar con
       otras mesas.
-   d) Un resumen para mí: los dos controles probados, la prueba no anunciada (alto) y lo que no se pudo verificar.
+   d) Un resumen para mí: una tabla Eje | Peso | Nota | Puntos | Motivo con los ocho ejes (el que no aplica a mi
+      nivel dice «No aplica») y la fila Total con la nota final; debajo, los dos controles probados, la prueba no
+      anunciada (alto) y lo que no se pudo verificar.
 
 Empieza pidiéndome el nombre del jurado y el código de la mesa.
 ```

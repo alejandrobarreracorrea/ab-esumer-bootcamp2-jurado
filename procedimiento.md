@@ -100,5 +100,32 @@ probarlos, dile al jurado cuáles vas a comprobar.** Si quiere otros, muéstrale
    «Retroalimentación Bootcamp 2 — <mesa> — <jurado>.pdf».
 4. Guarda el JSON (con evidencias y faltantes) y `notas.csv` en una carpeta del jurado **fuera de este repositorio**
    (p. ej. `~/Bootcamp2-notas`). Nada de eso va al repositorio: tiene datos de estudiantes.
-5. Termina con un resumen para el jurado: nota por criterio, los dos controles probados, la prueba no anunciada, lo que
-   no se pudo verificar y por qué.
+5. Termina con un resumen para el jurado con **esta tabla**, que incluye los ocho ejes (el que no aplica al nivel se
+   marca «No aplica»):
+
+   | Eje | Peso | Nota | Puntos | Motivo |
+   |---|---|---|---|---|
+   | El flujo funciona | 25 % | 3,0 | 75,0 | Qué funcionó en vivo y qué no, en una frase |
+   | … | | | | |
+   | Arquitectura sencilla | — | No aplica | — | Solo se califica en nivel intermedio |
+   | **Total** | **100 %** | | **suma** | **Nota final: suma ÷ 100** |
+
+   Cada fila lleva un motivo concreto, también las notas altas. Debajo: los dos controles probados, la prueba no
+   anunciada, los datos de prueba que quedaron en la app de la mesa y lo que no se pudo verificar y por qué.
+
+## 9. Situaciones frecuentes
+
+- **Las credenciales de prueba no permiten entrar.** Después de que el jurado lo intente (con cuidado de no copiar
+  espacios; muchas apps bloquean tras cinco intentos por minuto), se califica tal como está: las etapas que requieren
+  sesión quedan «no verificadas en vivo» y pesan **solo en el flujo**. En los demás criterios se usa la evidencia
+  entregada (capturas, pruebas automáticas, código) y se dice que no se vio en vivo.
+- **Sin sesión, los dos controles** se eligen entre los que se comprueban sin entrar (por ejemplo 3, validación, y 4,
+  claves). Díselo al jurado y ofrécele cambiarlos.
+- **El jurado cambia el nivel a mitad de la revisión.** Recalifica todo con la rúbrica del nivel nuevo y vuelve a elegir
+  los dos controles de ese nivel.
+- **Imágenes que parecen generadas por IA** sin origen declarado: no se penalizan sin certeza; se pide declarar el origen
+  en «Para mejorar» y se le avisa al jurado.
+- **Seguimiento por correo**: crea una solicitud con seguimiento autorizado y el correo que te dé el jurado; anota la hora
+  y espera el plazo que documente la mesa más un margen (unos 5 a 10 minutos) antes de darlo por no recibido. Revisa
+  también spam.
+- **La carpeta de la mesa no permite subir archivos** con la cuenta del jurado: entrégale el PDF para que lo suba él.
