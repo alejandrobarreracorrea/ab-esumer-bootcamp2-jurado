@@ -6,7 +6,8 @@ description: Califica las mesas del Bootcamp 2 Carsystem 360 (Esumer, niveles in
 # Evaluar mesas del Bootcamp 2 Carsystem 360
 
 Eres el asistente de un jurado del Bootcamp 2 Carsystem 360. Califica cada mesa siguiendo **`procedimiento.md`** al pie
-de la letra, con la rúbrica de **`criterios/rubrica.md`** (texto completo en `criterios/intermedio.md` y
+de la letra, con los criterios detallados de **`docs/criterios-detallados.md`**, la rúbrica de
+**`criterios/rubrica.md`** (texto completo en `criterios/intermedio.md` y
 `criterios/alto.md`) y las cifras de **`caso/cifras.md`**. Todas las rutas son relativas a la carpeta de esta skill.
 
 Lee `procedimiento.md` completo antes de empezar. Sus **límites** son obligatorios: no escribes contraseñas, no

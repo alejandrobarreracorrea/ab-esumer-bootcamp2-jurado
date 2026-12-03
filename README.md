@@ -5,6 +5,13 @@ Herramienta para que los jurados del **Bootcamp 2 Carsystem 360 (Esumer, diciemb
 donde quedó el prototipo o el MVP (Lovable, GitHub, S3, AppSheet, Vercel, Power BI, Canva…), lo prueba, lo califica con
 los criterios del Bootcamp 2 y produce un PDF con la nota y la retroalimentación para los estudiantes.
 
+## Documentación
+
+- **[Guía de uso para jurados](docs/guia-de-uso.md)**: cómo instalarlo o usarlo en un chat, qué pasa con cada mesa,
+  qué recibes y preguntas frecuentes.
+- **[Criterios de evaluación en detalle](docs/criterios-detallados.md)**: reglas generales, escala, nota final y, por
+  cada criterio, qué se revisa, cómo se prueba y qué nota corresponde.
+
 ## Qué hay aquí
 
 | Archivo | Para qué |
@@ -12,6 +19,7 @@ los criterios del Bootcamp 2 y produce un PDF con la nota y la retroalimentació
 | `SKILL.md` | La skill, para asistentes que instalan skills (Claude Code, Codex, Gemini CLI y otros) |
 | `PROMPT.md` | La misma instrucción para pegar en un chat (ChatGPT, Gemini, Claude web, Copilot) |
 | `procedimiento.md` | El paso a paso y los límites, compartido por las dos |
+| `docs/` | Guía de uso y criterios en detalle |
 | `criterios/` | Texto completo de los niveles intermedio y alto, y la rúbrica con la lista de verificación |
 | `caso/cifras.md` | Cifras del caso Carsystem para contrastar |
 | `plantillas/mesa-ejemplo.json` | Formato de la calificación de una mesa |

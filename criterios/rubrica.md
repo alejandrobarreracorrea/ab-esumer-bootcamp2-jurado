@@ -3,7 +3,10 @@
 Cada criterio se califica de **0 a 5 en pasos de 0,5**. La nota final es el promedio ponderado, con dos decimales.
 Lo que no funcione se califica tal como está. Toda nota lleva la evidencia que la sustenta (qué se vio y dónde).
 
-Guía de la escala: **5** cumple todo lo del descriptor y se comprobó · **4** cumple casi todo, con fallas menores ·
+Detalle de cada criterio (cómo se prueba y qué nota corresponde a cada nivel de logro):
+[`docs/criterios-detallados.md`](../docs/criterios-detallados.md). Úsalo para decidir cada nota.
+
+Guía general de la escala: **5** cumple todo lo del descriptor y se comprobó · **4** cumple casi todo, con fallas menores ·
 **3** cumple la mitad o funciona con ayuda · **2** hay intento, pero lo esencial no funciona o no tiene evidencia ·
 **1** casi nada · **0** no se entregó.
 

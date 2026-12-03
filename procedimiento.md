@@ -1,7 +1,8 @@
 # Procedimiento para calificar una mesa del Bootcamp 2
 
 Este procedimiento es el mismo para cualquier asistente de IA. `SKILL.md` y `PROMPT.md` lo usan.
-Criterios: `criterios/rubrica.md` (rúbrica y lista de verificación) y el texto completo en `criterios/intermedio.md`
+Criterios: `docs/criterios-detallados.md` (cómo se prueba cada criterio y la tabla de notas por nivel de logro),
+`criterios/rubrica.md` (rúbrica y lista de verificación) y el texto completo en `criterios/intermedio.md`
 y `criterios/alto.md`. Cifras del caso: `caso/cifras.md`.
 
 ## Límites (obligatorios, sin excepción)
@@ -75,7 +76,8 @@ probarlos, dile al jurado cuáles vas a comprobar.** Si quiere otros, muéstrale
 
 ## 7. Calificación
 
-- Cada criterio de 0 a 5 en pasos de 0,5, con la guía de la escala de la rúbrica.
+- Cada criterio de 0 a 5 en pasos de 0,5, con la tabla de notas de ese criterio en `docs/criterios-detallados.md`
+  (incluida la regla de falla grave de seguridad).
 - Cada nota con **evidencia concreta**: qué se vio y dónde (archivo, enlace, captura, hora).
 - Lo que no funcione se califica tal como está.
 - Escribe para los estudiantes, por criterio: **lo que hicieron bien** y **para mejorar**, en español claro, con trato
