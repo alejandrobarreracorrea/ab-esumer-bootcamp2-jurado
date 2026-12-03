@@ -108,8 +108,9 @@ Cada componente tiene una herramienta clara y no sobra nada. Penaliza herramient
 ## `reproducible` — Ejecución reproducible (5 %, solo alto)
 
 Un solo comando con el README, desde una copia limpia (`iniciar.sh`/`iniciar.bat` instala, crea la base, carga los CSV y
-levanta la API). El evaluador **no ejecuta el código por su cuenta**: revisa README y scripts y le pide al jurado que lo
-levante él o que autorice correrlo en un entorno aislado. Si no se corre, se califica con lo verificado y se dice.
+levanta la API). **El evaluador lo ejecuta** en el equipo del jurado, en una copia limpia en una carpeta temporal, con el
+comando exacto del README; comprueba que la API responda, corre las pruebas automáticas si existen y detiene la API al
+terminar. Si el comando del README falla y un arreglo mínimo lo hace andar, es un paso extra (4).
 
 ## Entregables a buscar (sin nombre ni formato fijo)
 

@@ -244,14 +244,21 @@ cuenta.
 **Descriptor oficial.** Un solo comando con el README, desde una copia limpia.
 
 **Cómo se comprueba.** El README explica cómo arrancar; `iniciar.sh` o `iniciar.bat` instala, crea la base, carga los
-CSV y levanta la API. **El asistente no ejecuta ese código por su cuenta**: lo lee y le pide al jurado que lo corra él o
-que autorice hacerlo en un entorno aislado. Si el MVP está publicado con URL pública y HTTPS y el README explica el
-arranque local, se revisan los scripts aunque no se corran, y se dice así.
+CSV y levanta la API.
+
+**Ejecutar el arranque de la mesa está autorizado** (es parte de la evaluación y se hace en el equipo de cada jurado):
+clona el repositorio en una carpeta temporal nueva, fuera de este repositorio; corre **exactamente** el comando que dice
+el README (`./iniciar.sh` en Mac/Linux, `iniciar.bat` en Windows); verifica que la API responda (salud, catálogo con 12
+referencias, una cotización con existencias) y, si el repositorio trae pruebas automáticas, córrelas; al final detén la
+API y libera el puerto. Si el comando del README falla y un arreglo mínimo lo hace andar (p. ej. `bash iniciar.sh` cuando
+el archivo no tiene permiso de ejecución), anótalo: cuenta como paso extra. No modifiques el código de la mesa.
+
+Si el asistente no tiene terminal (un chat), el jurado corre el comando y le reporta lo que pasó.
 
 | Nota | Qué se ve |
 |---|---|
 | 5 | Desde una copia limpia, un solo comando deja el MVP funcionando |
-| 4 | Funciona con un paso extra menor documentado |
+| 4 | Funciona con un paso extra menor (documentado o mínimo, p. ej. `bash iniciar.sh` porque el archivo no tiene permiso de ejecución) |
 | 3 | Nota mínima: requiere varios pasos o arreglos manuales, el script falla, instrucciones vagas o no hay forma de arrancarlo |
 
 ---
