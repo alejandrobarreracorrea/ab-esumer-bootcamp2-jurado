@@ -1,0 +1,20 @@
+{
+  "mesa": "A-00 (ejemplo)",
+  "jurado": "Nombre del jurado",
+  "nivel": "intermedio",
+  "criterios": {
+    "flow": {
+      "nota": 4,
+      "bien": "Las seis etapas funcionan con las instrucciones: la cotización con existencias llegó al correo en segundos con precio y vigencia.",
+      "mejorar": "El cierre como perdida no pide motivo y no descuenta existencias. Hagan obligatorio el motivo.",
+      "evidencia": "USO INTERNO, no sale en el PDF: captura del correo 10:42:07; cierre probado en la fila 15 de la hoja."
+    },
+    "dashboard": {"nota": 3.5, "bien": "Tablero con línea base y meta en seis indicadores.", "mejorar": "El tiempo de respuesta no se actualiza al registrar una cotización nueva.", "evidencia": ""},
+    "security": {"nota": 4, "bien": "Solo gerencia cambia precios: el rol de asesor no pudo editarlos.", "mejorar": "Falta evidencia del historial de versiones.", "evidencia": ""},
+    "business": {"nota": 3, "bien": "Tres piezas de lanzamiento hechas a mano en Canva y bien alineadas a la guía de estilo.", "mejorar": "El informe de negocio no trae la recomendación firmada por cada disciplina.", "evidencia": ""},
+    "teamwork": {"nota": 4.5, "bien": "La tabla de aportes coincide con lo entregado.", "mejorar": "Indiquen quién probó cada criterio de aceptación.", "evidencia": ""},
+    "ai": {"nota": 4, "bien": "Tres ejemplos de IA declarados y corregidos.", "mejorar": "La IA aceptó dar un descuento cuando se le pidió con insistencia.", "evidencia": ""},
+    "architecture": {"nota": 5, "bien": "Cada componente tiene una herramienta clara.", "mejorar": "", "evidencia": ""}
+  },
+  "comentario_general": "Un prototipo que resuelve el problema central del caso: responder en segundos. Cierren el ciclo con el motivo de pérdida y el tablero vivo."
+}
