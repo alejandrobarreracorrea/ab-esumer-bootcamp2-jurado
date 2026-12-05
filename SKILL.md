@@ -31,7 +31,7 @@ Usa las que tengas; si te falta una, pídele al jurado lo que no puedes hacer y 
 ## Resultado por mesa
 
 1. JSON de la calificación (formato de `plantillas/mesa-ejemplo.json`) guardado en el equipo del jurado.
-2. `python tools/retro.py mesa.json --out ~/Bootcamp2-notas --pdf` (una mesa a la vez) → PDF «Retroalimentación Bootcamp 2 — <mesa> — <jurado>.pdf»
+2. `python tools/retro.py mesa.json --out ~/Bootcamp2-notas --pdf` (una mesa a la vez) → PDF «Retroalimentación Bootcamp 2 — <mesa>.pdf»
    con la nota y los comentarios, y `notas.csv` con las notas por criterio.
 3. Con confirmación del jurado, el PDF se sube a la carpeta de la mesa en el Drive.
 4. Resumen para el jurado con la tabla Eje · Peso · Nota · Aporte · Motivo de los ocho ejes (ver paso 8 de

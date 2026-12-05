@@ -37,7 +37,7 @@ Como en este chat no puedes recorrer el Drive ni probar apps por tu cuenta:
    a) El JSON de la mesa con el formato exacto de plantillas/mesa-ejemplo.json (evidencias en "evidencia").
    b) La nota final con la cuenta (pesos de la rúbrica de mi nivel, dos decimales, la mitad hacia arriba).
    c) La retroalimentación para los estudiantes, lista para pegar en un documento: título
-      "Retroalimentación Bootcamp 2 — <mesa> — <jurado>", la nota final, una tabla criterio/peso/nota y, por criterio,
+      "Retroalimentación Bootcamp 2 — <mesa>", la nota final, una tabla criterio/peso/nota y, por criterio,
       "Lo que hicieron bien" y "Para mejorar", más un comentario general. Sin evidencias internas, sin comparar con
       otras mesas.
    d) Un resumen para mí: una tabla Eje | Peso | Nota | Aporte (nota × peso ÷ 100) | Motivo con los ocho ejes (el que no aplica a mi
@@ -50,5 +50,5 @@ Empieza pidiéndome el nombre del jurado y el código de la mesa.
 ---
 
 Después: guarda la retroalimentación como PDF (pégala en un documento y descárgalo como PDF) con el nombre
-«Retroalimentación Bootcamp 2 — <mesa> — <jurado>.pdf» y súbela a la carpeta de la mesa. Si tienes Python, también
+«Retroalimentación Bootcamp 2 — <mesa>.pdf» y súbela a la carpeta de la mesa. Si tienes Python, también
 puedes guardar el JSON y correr `python tools/retro.py mesa.json --out salida --pdf`, que valida la nota y arma el PDF.

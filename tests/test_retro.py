@@ -87,9 +87,9 @@ def test_html_has_no_internal_evidence():
 
 
 def test_safe_filename():
-    name = retro.safe_filename("Mesa A/03", "Ana Pérez")
-    assert "/" not in name and "Pérez" in name
-    assert name == "Retroalimentación Bootcamp 2 — Mesa A-03 — Ana Pérez"
+    name = retro.safe_filename("Mesa A/03")
+    assert "/" not in name
+    assert name == "Retroalimentación Bootcamp 2 — Mesa A-03"
 
 
 def test_notas_row_upserts(tmp_path):
@@ -109,7 +109,7 @@ def test_cli_writes_html(tmp_path):
     f.write_text(json.dumps(mesa(), ensure_ascii=False), encoding="utf-8")
     out = tmp_path / "salida"
     assert retro.main([str(f), "--out", str(out)]) == 0
-    assert (out / "Retroalimentación Bootcamp 2 — A-03 — Jurado Uno.html").exists()
+    assert (out / "Retroalimentación Bootcamp 2 — A-03.html").exists()
     assert (out / "notas.csv").exists()
 
 
@@ -183,7 +183,7 @@ def test_rejects_non_object_json():
 
 
 def test_safe_filename_strips_control_chars_and_long_names():
-    name = retro.safe_filename("A\x00-03", "J" * 300)
+    name = retro.safe_filename("A\x00-03" + "M" * 300)
     assert "\x00" not in name and len(name.encode("utf-8")) <= 200
 
 

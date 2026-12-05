@@ -59,7 +59,7 @@ lo que no se pudo verificar.
 
 | Archivo | Dónde queda | Quién lo ve |
 |---|---|---|
-| «Retroalimentación Bootcamp 2 — <mesa> — <jurado>.pdf» | Carpeta de la mesa en el Drive | Estudiantes y docentes |
+| «Retroalimentación Bootcamp 2 — <mesa>.pdf» | Carpeta de la mesa en el Drive | Estudiantes y docentes |
 | JSON de la mesa (notas, comentarios, evidencias, faltantes) | Tu equipo, p. ej. `~/Bootcamp2-notas` | Solo tú |
 | `notas.csv` (una fila por mesa con las notas por criterio y la final) | Tu equipo, misma carpeta | Solo tú |
 

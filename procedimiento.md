@@ -99,7 +99,7 @@ probarlos, dile al jurado cuáles vas a comprobar.** Si quiere otros, muéstrale
    y descargar como PDF, y calcula la nota con los pesos de la rúbrica mostrando la cuenta (dos decimales, la mitad
    hacia arriba).
 3. **Pide confirmación al jurado** antes de subir el PDF a la carpeta de la mesa en el Drive. Nombre:
-   «Retroalimentación Bootcamp 2 — <mesa> — <jurado>.pdf».
+   «Retroalimentación Bootcamp 2 — <mesa>.pdf».
 4. Guarda el JSON (con evidencias y faltantes) y `notas.csv` en una carpeta del jurado **fuera de este repositorio**
    (p. ej. `~/Bootcamp2-notas`). Nada de eso va al repositorio: tiene datos de estudiantes.
 5. Termina con un resumen para el jurado con **esta tabla**, que incluye los ocho ejes (el que no aplica al nivel se

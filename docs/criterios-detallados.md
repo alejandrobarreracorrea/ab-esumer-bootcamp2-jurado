@@ -286,4 +286,4 @@ No tienen nombre ni formato obligatorio. Lo que falte se anota como faltante en 
   trato de «ustedes».
 - Un **comentario general** de dos o tres frases.
 - **Nunca** se incluyen las evidencias internas, notas de otras mesas ni comparaciones («el mejor del grupo»).
-- Se entrega como PDF «Retroalimentación Bootcamp 2 — <mesa> — <jurado>.pdf» en la carpeta de la mesa.
+- Se entrega como PDF «Retroalimentación Bootcamp 2 — <mesa>.pdf» en la carpeta de la mesa.

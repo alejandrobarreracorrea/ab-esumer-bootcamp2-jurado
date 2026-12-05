@@ -107,7 +107,7 @@ def _fmt(n: float) -> str:
     return f"{n:.2f}".replace(".", ",")
 
 
-def safe_filename(mesa: str, jurado: str) -> str:
+def safe_filename(mesa: str) -> str:
     def clean(s: str, limit: int) -> str:
         s = re.sub(r"[\x00-\x1f\x7f]+", "", str(s))
         s = re.sub(r'[/\\:*?"<>|]+', "-", s)
@@ -115,7 +115,7 @@ def safe_filename(mesa: str, jurado: str) -> str:
         while len(s.encode("utf-8")) > limit:
             s = s[:-1]
         return s.rstrip(" .")
-    return f"Retroalimentación Bootcamp 2 — {clean(mesa, 60)} — {clean(jurado, 80)}"
+    return f"Retroalimentación Bootcamp 2 — {clean(mesa, 60)}"
 
 
 CSS = """@page{size:Letter;margin:18mm}
@@ -155,11 +155,11 @@ def render_html(data: dict) -> str:
         secciones.append("<section>" + "".join(partes) + "</section>")
     general = str(data.get("comentario_general") or "").strip()
     general_html = f"<section><h2>Comentario general</h2><p>{e(general)}</p></section>" if general else ""
-    titulo = safe_filename(data["mesa"], data["jurado"])
+    titulo = safe_filename(data["mesa"])
     return f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><title>{e(titulo)}</title>
 <style>{CSS}</style></head><body>
 <header><h1>Bootcamp 2 Carsystem 360 · Mesa {e(str(data['mesa']))}</h1>
-<p class=sub>{e(NIVEL_TXT[data['nivel']])} · Jurado: {e(str(data['jurado']))}</p></header>
+<p class=sub>{e(NIVEL_TXT[data['nivel']])}</p></header>
 <div class=nota><b>{_fmt(nota)}</b><span>nota final sobre 5,00</span></div>
 <table><tr><th>Criterio</th><th class=n>Peso</th><th class=n>Nota</th></tr>{filas}</table>
 {''.join(secciones)}{general_html}
@@ -255,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
     out = Path(args.out)
-    html_path = out / f"{safe_filename(data['mesa'], data['jurado'])}.html"
+    html_path = out / f"{safe_filename(data['mesa'])}.html"
     try:
         out.mkdir(parents=True, exist_ok=True)
         html_path.write_text(render_html(data), encoding="utf-8")
