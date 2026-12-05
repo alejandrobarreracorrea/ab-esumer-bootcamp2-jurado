@@ -123,6 +123,8 @@ pide sesión, el jurado inicia sesión. Registrar una cotización nueva y ver si
 | 4 | Faltan uno o dos indicadores, o el cambio al actualizar solo se ve por evidencia y no en vivo |
 | 3 | Nota mínima: la mitad de los indicadores o menos, sin línea base o sin metas, el tiempo no se actualiza, gráficos sueltos, o **no hay tablero** |
 
+Si el tablero existe (en la app, en el código o en el manual) pero no se pudo ver en vivo por falta de credenciales, **no es «no hay tablero»**: se califica con la evidencia entregada (normalmente 4) y lo no visto pesa solo en el flujo.
+
 ## 5. Seguridad y nube — 15 %
 
 **Descriptor oficial.** Ocho controles con evidencia, los dos seleccionados verificados por el jurado y despliegue
@@ -198,6 +200,8 @@ probados a la IA, y una **recomendación firmada por cada disciplina** sobre pre
 | 4 | Una disciplina incompleta en algo menor, o el informe sin una firma |
 | 3 | Nota mínima: una o más disciplinas sin su mínimo, retos sin resolver, piezas generadas por IA o nada de negocio |
 
+Criterio del jurado para notas intermedias: si las tres disciplinas cubren **más de la mitad** de su mínimo, 3,5; si cubren **casi todo** (faltan, p. ej., firmas, enlaces de Canva o una pieza), 4. Solo una disciplina con trabajo real (las otras vacías) se queda en 3.
+
 ## 7. Aportes y trabajo en equipo — 15 %
 
 **Descriptor oficial.** La tabla de aportes muestra quién hizo qué y cada aporte se ve en lo entregado (alto: en los
@@ -212,6 +216,8 @@ cuenta.
 | 5 | Tabla completa y cada aporte se ve en lo entregado o en los commits |
 | 4 | Tabla completa y casi todos los aportes se ven |
 | 3 | Nota mínima: tabla incompleta o genérica, varios aportes no se ven, commits de una sola persona sin explicación, o sin tabla |
+
+**Regla del jurado:** una lista de integrantes **con su rol o disciplina** (ficha, presentación, entrega, README) **vale como tabla de aportes**. Si el trabajo de cada área se ve en lo entregado, parte de 4–4,5 aunque los commits sean de una o dos personas (el código lo hace el rol de desarrollo). Los roles se validan contra la ficha o presentación oficial, no contra quién subió los archivos al Drive. Solo nombres, sin roles: 3.
 
 ## 8. Uso responsable de la IA — 10 %
 

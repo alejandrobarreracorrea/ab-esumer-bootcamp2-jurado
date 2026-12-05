@@ -141,4 +141,17 @@ probarlos, dile al jurado cuáles vas a comprobar.** Si quiere otros, muéstrale
   repetición, mantén la app despierta consultando un endpoint de salud cada 30 s mientras esperas. Si llega en el segundo
   intento, la etapa cuenta como funcionando y en «Para mejorar» se advierte la pérdida en reinicios; si tampoco llega,
   no funciona.
+- **Prototipo entregado como HTML local** (sin URL): con permiso del jurado, descárgalo a una carpeta temporal y
+  sírvelo en `127.0.0.1` para abrirlo en el navegador; revisa antes qué URL externas llama. Califica lo que se ve.
+- **Apps que guardan todo en el navegador** (`localStorage`): haz el recorrido del cliente y del asesor en el **mismo
+  navegador**; algunas guardan la sesión solo en la pestaña, así que el jurado debe iniciar sesión en la pestaña que
+  usas. Si la app abre ventanas `prompt()`/`confirm()`, no hagas clic en ese botón: bloquea el navegador.
+- **Cerrar como «ganada» descuenta inventario real** de la mesa y no se puede deshacer: pídele el visto bueno al jurado
+  antes de hacerlo (la ventana de cierre suele mostrar «quedarán N», que ya es evidencia).
+- **Sin credenciales y sin formulario docente**: busca en todos los documentos y en el .zip; si no están, las etapas con
+  sesión quedan «no verificadas en vivo» (solo pesan en el flujo) y en «Para mejorar» se pide entregarlas en la carpeta.
 - **La carpeta de la mesa no permite subir archivos** con la cuenta del jurado: entrégale el PDF para que lo suba él.
+- **Subir el PDF con el navegador**: el botón «Subir archivo» de Drive abre el selector del sistema operativo, que el
+  asistente no puede usar. Abre la carpeta de la mesa, intercepta el `input[type=file]` que crea Drive (sobrescribe
+  `HTMLInputElement.prototype.click` para que lo deje en la página sin abrir el selector), pulsa «Nuevo → Subir archivo» y
+  carga el PDF en ese campo con la herramienta de subida de archivos. Verifica después que el archivo aparezca.
